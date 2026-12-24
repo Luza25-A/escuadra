@@ -94,10 +94,14 @@ def _validar_figura(
     return tipo, parametros_limpios, operacion
 
 
-def _validar_coleccion_figuras(figuras: Iterable[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+def _validar_coleccion_figuras(
+    figuras: Iterable[Mapping[str, Any]],
+) -> list[Mapping[str, Any]]:
     """Valida que la colección de figuras sea iterable y no una cadena o mapeo único."""
     if isinstance(figuras, (str, bytes, Mapping)) or not isinstance(figuras, Iterable):
-        raise ErrorValidacion("'figuras' debe ser una colección iterable de descriptores")
+        raise ErrorValidacion(
+            "'figuras' debe ser una colección iterable de descriptores"
+        )
     return list(figuras)
 
 

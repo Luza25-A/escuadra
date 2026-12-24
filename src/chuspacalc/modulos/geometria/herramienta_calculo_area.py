@@ -17,7 +17,7 @@ try:
         QWidget,
     )
 except ModuleNotFoundError:  # pragma: no cover
-    Qt = None  # type: ignore[assignment]
+    Qt = None  # type: ignore[assignment,misc]
     QComboBox = QFormLayout = QHBoxLayout = QLabel = QLineEdit = object  # type: ignore[misc,assignment]
     QMessageBox = QPushButton = QVBoxLayout = QWidget = object  # type: ignore[misc,assignment]
 
@@ -40,7 +40,9 @@ class ConfigFigura(TypedDict):
 def validar_parametro_numerico(valor: Any, nombre: str) -> float:
     """Valida que un parámetro sea real, finito (excluyendo bool) y positivo."""
     if isinstance(valor, bool) or not isinstance(valor, Real):
-        raise ErrorValidacion(f"El parámetro '{nombre}' debe ser un número real válido.")
+        raise ErrorValidacion(
+            f"El parámetro '{nombre}' debe ser un número real válido."
+        )
 
     numero = float(valor)
     if not math.isfinite(numero):
@@ -52,7 +54,9 @@ def validar_parametro_numerico(valor: Any, nombre: str) -> float:
     return numero
 
 
-def validar_parametros_area(valores: list[Any], campos: list[tuple[str, str]]) -> list[float]:
+def validar_parametros_area(
+    valores: list[Any], campos: list[tuple[str, str]]
+) -> list[float]:
     """Valida todos los parámetros numéricos de entrada según los campos de la figura."""
     if len(valores) != len(campos):
         raise ErrorValidacion(
@@ -85,7 +89,9 @@ def _calcular_rectangulo(valores: list[float]) -> float:
     base, altura = validar_parametros_area(valores, _FIGURAS["Rectángulo"]["campos"])
     resultado = float(area_rectangulo(base, altura))
     if not math.isfinite(resultado):
-        raise ErrorValidacion("El área calculada del rectángulo no es un número finito.")
+        raise ErrorValidacion(
+            "El área calculada del rectángulo no es un número finito."
+        )
     return resultado
 
 
@@ -108,7 +114,9 @@ def calcular_area_figura(figura: str, valores: list[Any]) -> float:
     validados = validar_parametros_area(valores, config["campos"])
     resultado = float(config["calcular"](validados))
     if not math.isfinite(resultado):
-        raise ErrorValidacion(f"El área calculada para '{figura}' no es un número finito.")
+        raise ErrorValidacion(
+            f"El área calculada para '{figura}' no es un número finito."
+        )
     return resultado
 
 
@@ -243,9 +251,7 @@ class HerramientaCalculoArea(Herramienta):
             try:
                 valor = float(texto)
             except ValueError:
-                self.error_label.setText(
-                    f"Error: «{texto}» no es un número válido."
-                )
+                self.error_label.setText(f"Error: «{texto}» no es un número válido.")
                 return
 
             valores_raw.append(valor)

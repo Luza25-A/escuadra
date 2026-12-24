@@ -33,22 +33,22 @@ def perimetro_circulo(radio: float) -> float:
 
 
 def perimetro_cuadrado(lado: float) -> float:
-    l = _validar_dimension(lado, "lado")
+    valor = _validar_dimension(lado, "lado")
 
-    if l <= 0:
+    if valor <= 0:
         raise ErrorValidacion("El lado debe ser mayor que cero")
 
-    return _validar_resultado(4.0 * l, "El perímetro del cuadrado")
+    return _validar_resultado(4.0 * valor, "El perímetro del cuadrado")
 
 
 def perimetro_rectangulo(largo: float, ancho: float) -> float:
-    l = _validar_dimension(largo, "largo")
+    valor = _validar_dimension(largo, "largo")
     a = _validar_dimension(ancho, "ancho")
 
-    if l <= 0 or a <= 0:
+    if valor <= 0 or a <= 0:
         raise ErrorValidacion("Las dimensiones deben ser mayores que cero")
 
-    return _validar_resultado(2.0 * (l + a), "El perímetro del rectángulo")
+    return _validar_resultado(2.0 * (valor + a), "El perímetro del rectángulo")
 
 
 def perimetro_triangulo(a: float, b: float, c: float) -> float:
@@ -66,18 +66,16 @@ def perimetro_triangulo(a: float, b: float, c: float) -> float:
     ):
         raise ErrorValidacion("El triángulo no cumple la desigualdad triangular")
 
-    return _validar_resultado(
-        lado_a + lado_b + lado_c, "El perímetro del triángulo"
-    )
+    return _validar_resultado(lado_a + lado_b + lado_c, "El perímetro del triángulo")
 
 
 def perimetro_hexagono_regular(lado: float) -> float:
-    l = _validar_dimension(lado, "lado")
+    valor = _validar_dimension(lado, "lado")
 
-    if l <= 0:
+    if valor <= 0:
         raise ErrorValidacion("El lado debe ser mayor que cero")
 
-    return _validar_resultado(6.0 * l, "El perímetro del hexágono regular")
+    return _validar_resultado(6.0 * valor, "El perímetro del hexágono regular")
 
 
 def perimetro_poligono_regular(n_lados: int, longitud_lado: float) -> float:
@@ -87,13 +85,13 @@ def perimetro_poligono_regular(n_lados: int, longitud_lado: float) -> float:
     if n_lados < 3:
         raise ErrorValidacion("El polígono debe tener al menos 3 lados")
 
-    l = _validar_dimension(longitud_lado, "longitud_lado")
+    valor = _validar_dimension(longitud_lado, "longitud_lado")
 
-    if l <= 0:
+    if valor <= 0:
         raise ErrorValidacion("El lado debe ser mayor que cero")
 
     return _validar_resultado(
-        float(n_lados) * l, "El perímetro del polígono regular"
+        float(n_lados) * valor, "El perímetro del polígono regular"
     )
 
 

@@ -201,10 +201,10 @@ class HerramientaFigurasCompuestas(Herramienta):
 
             if tipo == "area":
                 res = self.ejecutar(figuras)
-                self._resultado.setText(f"ÁREA: {res}")
+                self._resultado.setText(f"ÁREA: {res:.15g}")
             else:
                 res = calcular_volumen(figuras)
-                self._resultado.setText(f"VOLUMEN: {res}")
+                self._resultado.setText(f"VOLUMEN: {res:.15g}")
         except ValueError as e:  # incluye ErrorValidacion
             self._error.setText(f"Error: {e}")
 
